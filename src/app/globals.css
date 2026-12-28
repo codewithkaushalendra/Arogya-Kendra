@@ -1,26 +1,241 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #ffffff;
+  --bg-subtle: #f4f6f5;
+  --bg-muted: #ebf0ed;
+  --border-subtle: #dbe2de;
+  --border-strong: #c2cdc7;
+  --ink-primary: #11221c;
+  --ink-secondary: #3f544d;
+  --ink-muted: #5a6f68;
+  --brand: #0d7a5f;
+  --brand-hover: #0a624c;
+  --brand-deep: #074435;
+  --brand-soft: #e7f4ef;
+  --brand-ring: #129474;
+  --status-in-bg: #e6f4ee;
+  --status-in-ink: #0d6847;
+  --status-low-bg: #fef3dc;
+  --status-low-ink: #8a5100;
+  --status-out-bg: #fdecec;
+  --status-out-ink: #9f2525;
+  --demo-bg: #fff8e6;
+  --demo-border: #ead28f;
+  --demo-ink: #6b4500;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg-page);
+  --color-foreground: var(--ink-primary);
+  --color-surface: var(--bg-subtle);
+  --color-surface-muted: var(--bg-muted);
+  --color-line: var(--border-subtle);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-ring);
+  outline-offset: 2px;
+}
+
+/* Skip link utility — fully hidden until keyboard focus */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background: var(--brand-deep);
+  color: #ffffff;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+/* Visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Tabular numbers for stock counts, MRPs, dates & license numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(12, 32, 26, 0.48);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive medicine table with container query stacking */
+.med-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.med-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.med-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.med-table tbody td,
+.med-table tbody th {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.med-table tbody tr:last-child td,
+.med-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.med-table tbody tr:hover td,
+.med-table tbody tr:hover th {
+  background: #f9fbfa;
+}
+
+@container (width < 720px) {
+  .med-table-responsive,
+  .med-table-responsive thead,
+  .med-table-responsive tbody,
+  .med-table-responsive tr,
+  .med-table-responsive th,
+  .med-table-responsive td {
+    display: block;
+  }
+
+  .med-table-responsive thead {
+    display: none;
+  }
+
+  .med-table-responsive tbody tr {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    margin-block-end: 0.875rem;
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .med-table-responsive tbody th {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
+  }
+
+  .med-table-responsive tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #eef2f0;
+    text-align: right;
+  }
+
+  .med-table-responsive tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .med-table-responsive tbody td:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Validation after user interaction */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #b42318;
+}
+
+/* Print poster styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .print-poster {
+    box-shadow: none !important;
+    border: 2px solid #0d7a5f !important;
+    page-break-inside: avoid;
+    margin: 0 auto !important;
+  }
 }
