@@ -5,10 +5,13 @@ export function getDataMode(): DataMode {
   if (mongoUri && mongoUri.length > 0) {
     return "mongo";
   }
-  if (process.env.DEMO_MODE?.trim().toLowerCase() === "true") {
-    return "demo";
+  const demoFlag = process.env.DEMO_MODE?.trim().toLowerCase();
+  if (demoFlag === "false") {
+    return "unconfigured";
   }
-  return "unconfigured";
+  // No MongoDB configured: run clearly labelled DEMO ENVIRONMENT (banner shown on every page).
+  // Set MONGODB_URI for real production data, or DEMO_MODE=false to enforce the blank setup screen.
+  return "demo";
 }
 
 export function isDemoMode(): boolean {
@@ -36,6 +39,14 @@ export function getPublicBaseUrl(fallbackOrigin?: string): string {
   }
   if (fallbackOrigin) {
     return fallbackOrigin.replace(/\/+$/, "");
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+  }
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    return `https://${vercelUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
   }
   return "http://localhost:3000";
 }

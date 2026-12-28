@@ -350,7 +350,7 @@ export function createDemoSeedState(): DemoStoreState {
       "https://www.google.com/maps/search/?api=1&query=Civil+Lines+Prayagraj+Uttar+Pradesh+211001",
     logoUrl: null,
     logoUpdatedAt: null,
-    publicSiteUrl: "http://localhost:3000",
+    publicSiteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "",
     websiteLastUpdatedAt: oneDayAgo,
     lastStockUpdatedAt: sixDaysAgo, // Triggers "due soon" reminder in Admin dashboard!
     weeklyReminderEnabled: true,
