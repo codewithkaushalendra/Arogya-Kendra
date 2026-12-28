@@ -5,7 +5,7 @@ export function getDataMode(): DataMode {
   if (mongoUri && mongoUri.length > 0) {
     return "mongo";
   }
-  if (process.env.DEMO_MODE === "true") {
+  if (process.env.DEMO_MODE?.trim().toLowerCase() === "true") {
     return "demo";
   }
   return "unconfigured";
